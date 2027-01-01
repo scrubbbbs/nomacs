@@ -81,6 +81,29 @@ namespace nmc
 {
 template class DkFadeMixin<QSlider>;
 
+/**
+ * @brief container for misc hud widgets
+ * - Prevents move events from propagating to the viewport
+ * - Sets hud foreground/background color
+ */
+class DkHudContainer : public QWidget
+{
+public:
+    DkHudContainer(QWidget *parent = nullptr)
+        : QWidget(parent)
+    {
+        setObjectName("DkHudContainer");
+        setMouseTracking(true);
+        setCursor(Qt::ArrowCursor);
+    }
+
+private:
+    void mouseMoveEvent(QMouseEvent *event) override
+    {
+        event->accept();
+    }
+};
+
 // DkFolderScrollBar --------------------------------------------------------------------
 DkFolderScrollBar::DkFolderScrollBar(QWidget *parent)
     : DkFadeMixin<QSlider>(parent)
@@ -828,8 +851,7 @@ void DkZoomWidget::createLayout()
 
     setZoomLevelRange(0.2, 6000);
 
-    auto *sliderWidget = new QWidget(this);
-    sliderWidget->setObjectName("DkOverviewSliderWidget");
+    auto *sliderWidget = new DkHudContainer(this);
     auto *sliderLayout = new QHBoxLayout(sliderWidget);
     sliderLayout->setContentsMargins(10, 1, 5, 0); // make ~10px on each side
     sliderLayout->setSpacing(5);

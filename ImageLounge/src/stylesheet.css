@@ -321,7 +321,8 @@ QLabel#DkOverview {
 	background: HUD_BACKGROUND_COLOR;
 }
 
-QWidget#DkOverviewSliderWidget {
+QWidget#DkHudContainer {
+    color: HUD_FOREGROUND_COLOR;
 	background: HUD_BACKGROUND_COLOR;
 }
 
