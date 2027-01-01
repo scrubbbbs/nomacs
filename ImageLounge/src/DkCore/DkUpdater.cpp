@@ -347,8 +347,12 @@ void DkUpdater::cancelUpdate()
     mReply->abort();
 }
 
-void DkUpdater::replyError(QNetworkReply::NetworkError)
+void DkUpdater::replyError(QNetworkReply::NetworkError error)
 {
+    auto *reply = qobject_cast<QNetworkReply *>(sender());
+    if (reply) {
+        qWarning() << error << reply->error() << reply->errorString();
+    }
     if (!silent)
         emit showUpdaterMessage(tr("Unable to connect to server ... please try again later"), tr("updates"));
 }
