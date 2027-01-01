@@ -307,13 +307,13 @@ QListWidget#historyList::item:disabled {
 
 /* HUD Widgets */
 QSlider#slZoom::groove:horizontal {
-    height: 5px;
+    height: 8px;
     border: 1px solid HUD_FOREGROUND_COLOR;
 }
 
 QSlider#slZoom::handle:horizontal {
-    width: 10px;
-    border-radius: 3px;
+    width: 12px;
+    border-radius: 0px;
 	background: HUD_FOREGROUND_COLOR;
 }
 
@@ -321,7 +321,7 @@ QLabel#DkOverview {
 	background: HUD_BACKGROUND_COLOR;
 }
 
-QLabel#DkOverviewSliderWidget {
+QWidget#DkOverviewSliderWidget {
 	background: HUD_BACKGROUND_COLOR;
 }
 

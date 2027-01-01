@@ -820,6 +820,7 @@ void DkZoomWidget::createLayout()
     mSbZoom = new QDoubleSpinBox(this);
     mSbZoom->setObjectName("sbZoom");
     mSbZoom->setButtonSymbols(QAbstractSpinBox::NoButtons);
+    mSbZoom->setAlignment(Qt::AlignRight | Qt::AlignTop);
     mSbZoom->setSuffix("%");
     mSbZoom->setDecimals(1);
     mSbZoom->setValue(100);
@@ -827,16 +828,16 @@ void DkZoomWidget::createLayout()
 
     setZoomLevelRange(0.2, 6000);
 
-    auto *sliderWidget = new QLabel(this);
+    auto *sliderWidget = new QWidget(this);
     sliderWidget->setObjectName("DkOverviewSliderWidget");
     auto *sliderLayout = new QHBoxLayout(sliderWidget);
-    sliderLayout->setContentsMargins(10, 0, 0, 0);
-    sliderLayout->setSpacing(10);
+    sliderLayout->setContentsMargins(10, 1, 5, 0); // make ~10px on each side
+    sliderLayout->setSpacing(5);
     sliderLayout->addWidget(mSlZoom);
     sliderLayout->addWidget(mSbZoom);
 
     auto *layout = new QVBoxLayout(this);
-    // mLayout->setContentsMargins(10,10,10,10);
+    layout->setContentsMargins(0, 0, 0, 0);
     layout->setSpacing(0);
     layout->addWidget(mOverview);
     layout->addWidget(sliderWidget);
