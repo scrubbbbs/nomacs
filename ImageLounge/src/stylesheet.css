@@ -757,6 +757,13 @@ nmc--DkThumbPreviewLabel:hover {
 	border: 1px solid HIGHLIGHT_COLOR;
 }
 
+/* macos: fixes hidden linedit qt bug */
+QDoubleSpinBox#sbZoom::up-button,
+QDoubleSpinBox#sbZoom::down-button {
+    subcontrol-origin: border; /* and this is the magical fix */
+    border: 1px solid white; /* should not be visible -- we disabled in code */
+}
+
 QDoubleSpinBox#sbZoom {
 	margin: 0px;
 	padding: 0px; 
